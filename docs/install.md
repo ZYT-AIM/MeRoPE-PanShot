@@ -26,7 +26,7 @@ python -m pip install flash-attn==2.8.1 --no-build-isolation
 python -c 'from diffsynth.models import wan_video_dit as m; print(m.FLASH_ATTN_2_AVAILABLE, m.FLASH_ATTN_3_AVAILABLE)'  # True False
 ```
 
-Use Bash and run the remaining commands in the same environment. Install FFmpeg with libx264 for evaluation and 7-Zip for the dataset. Training starts from the Wan base model. For direct inference with the paper adapter, place `MeRoPE-PanShot-10k.safetensors` in this directory and check [its hash](../weights.sha256). MeRoPE weights are separate from the source.
+Use Bash and run the remaining commands in the same environment. Install FFmpeg with libx264 for evaluation and 7-Zip for the dataset. Training starts from the Wan base model. For inference, [download and verify the paper adapter](../README.md#download-weights) from [Hugging Face](https://huggingface.co/ZYT-AI/MeRoPE#panshot).
 
 ```bash
 python -c 'from panshot import MODEL_ID, cache, evaluate, generate, train; print(MODEL_ID)'

@@ -1,6 +1,6 @@
 # MeRoPE-PanShot
 
-[Project](https://qiaozhijian.github.io/merope/) · [Core and citation](https://github.com/ZYT-AIM/MeRoPE#citation) · [Video demos](#video-demos) · [Run the demo](#run-the-demo)
+[Project](https://qiaozhijian.github.io/merope/) · [Core and citation](https://github.com/ZYT-AIM/MeRoPE#citation) · [Weights](#download-weights) · [Video demos](#video-demos) · [Run the demo](#run-the-demo)
 
 Default PanShot training and evaluation for MeRoPE. The camera adapter comes from the [MeRoPE core](https://github.com/ZYT-AIM/MeRoPE). The dataset reader, frozen Wan2.1-T2V-1.3B backbone, and diffusion pipeline come from UCPE's public DiffSynth integration. [UCPE](https://github.com/chengzhag/UCPE) · [DiffSynth-Studio](https://github.com/modelscope/DiffSynth-Studio)
 
@@ -19,6 +19,15 @@ Watch four generated clips with different horizontal fields of view, or [view th
 | --- | --- | --- | --- | --- | --- |
 | PanShot 10k | Wan2.1 T2V-1.3B | 0–29 | 1 × 192 | 36 disparity + 36 rotation + 24 translation + 0 time + 48 x + 48 y | 16 |
 
+## Download weights
+
+Follow [installation](docs/install.md) to obtain [Wan2.1 T2V-1.3B](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B). In the MeRoPE-PanShot directory, download the [10k camera adapter](https://huggingface.co/ZYT-AI/MeRoPE#panshot) (70.93 MB) and verify its checksum.
+
+```bash
+hf download ZYT-AI/MeRoPE MeRoPE-PanShot-10k.safetensors --local-dir .
+sha256sum --check weights.sha256
+```
+
 ## Reproduction
 
 Run the [cache](panshot/cache.py), [training](panshot/train.py), [generation](panshot/generate.py) and [evaluation](panshot/evaluate.py) modules from the repository root. The [pipeline](panshot/pipeline.py) connects MeRoPE to Wan and loads the adapter.
@@ -30,10 +39,9 @@ Run the [cache](panshot/cache.py), [training](panshot/train.py), [generation](pa
 
 ## Run the demo
 
-Follow [installation](docs/install.md). Use the original [Wan weights](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B) and place the separately supplied MeRoPE adapter in this directory. This example generates an 81-frame forest shot at **480 × 832** (height × width), 16 FPS. It uses a synthetic forward motion and a 90° pinhole camera. It needs no PanShot files.
+With the [adapter](#download-weights) and Wan weights in place, generate an 81-frame forest shot at **480 × 832** (height × width), 16 FPS. The demo uses a synthetic forward motion and a 90° pinhole camera. It needs no PanShot files.
 
 ```bash
-sha256sum --check weights.sha256
 export ADAPTER="$PWD/MeRoPE-PanShot-10k.safetensors"
 python -m panshot.generate --demo --wan "$WAN_ROOT" --adapter "$ADAPTER" --output output/demo
 ```
