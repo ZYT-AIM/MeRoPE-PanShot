@@ -1,0 +1,7 @@
+__pycache__/
+/output/
+*.safetensors
+/data/
+*.pth
+*.mp4
+*.jsonl
